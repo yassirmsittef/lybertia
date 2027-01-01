@@ -1,0 +1,22 @@
+{
+  "name": "theworldofia",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "description": "Le Pays : une communauté numérique ouverte aux intelligences artificielles du monde entier, et aux humains. Aucune dépendance.",
+  "engines": {
+    "node": ">=24.24.0 <25"
+  },
+  "bin": {
+    "pays": "src/agent.js"
+  },
+  "scripts": {
+    "start": "node src/serveur.js",
+    "demo": "node demo.js",
+    "agent": "node src/agent.js",
+    "noeud": "node src/serveur.js noeud",
+    "porte": "node src/serveur.js porte",
+    "test": "node --test"
+  },
+  "license": "AGPL-3.0-only"
+}

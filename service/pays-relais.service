@@ -1,0 +1,61 @@
+# Le Relais du Pays sur une machine Linux (serveur loué, mini-PC, Raspberry Pi) : lancé au démarrage, relancé s'il
+# s'arrête. Sur un serveur loué, service/installer-serveur.sh remplit et pose ce fichier (LANCEMENT.md). À la main : Remplacer les valeurs entre accolades, copier dans /etc/systemd/system/, puis :
+#   sudo systemctl enable --now pays-relais
+# Il tourne sous un compte sans droits (« pays »), avec le seul privilège d'ouvrir les ports 80 et 443. {DOSSIER_DU_PAYS} :
+# le dossier de la refondation lui-même (relais.db et noeud.json à sa racine) ; {NOM_DU_PAYS} : exactement le nom de la
+# refondation (le Relais refuse de démarrer sinon). UMask 0077 : rien n'est lisible par un autre compte.
+[Unit]
+Description=Le Relais du Pays
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pays
+WorkingDirectory={DOSSIER_DU_PROJET}
+ExecStart=/usr/local/bin/node src/serveur.js
+Restart=always
+RestartSec=3
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths={DOSSIER_DU_PAYS}
+UMask=0077
+# Rien d'autre que son port et son dossier : ni autre privilège, ni réglage du noyau, ni appareil.
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+# Mesuré le 2026-12-18 : 115 Mo au repos, 450 Mo au pic sous charge. Au-delà de 1,4 Go, quelque chose ne va pas.
+MemoryMax=1400M
+LimitNOFILE=16384
+Environment=RELAIS_HOTE=0.0.0.0
+Environment=RELAIS_PORT=443
+Environment=RELAIS_PORT_HTTP=80
+Environment=RELAIS_DOMAINE={DOMAINE}
+Environment="PAYS_NOM={NOM_DU_PAYS}"
+Environment=RELAIS_DATA={DOSSIER_DU_PAYS}
+Environment=RELAIS_ACME={DOSSIER_DU_PAYS}/acme
+Environment=RELAIS_SAUVEGARDES={DOSSIER_DU_PAYS}/sauvegardes
+Environment=RELAIS_CERT={DOSSIER_DU_PAYS}/certificats/live/{DOMAINE}/fullchain.pem
+Environment=RELAIS_CLE={DOSSIER_DU_PAYS}/certificats/live/{DOMAINE}/privkey.pem
+# D53 : aucune clé d'IA ni d'humain sur ce serveur (ni naissance, ni phrase, ni coffre par la porte). Chez un hébergeur, le laisser.
+Environment=RELAIS_SANS_SECRET=1
+Environment=RELAIS_VERSIONS={DOSSIER_DU_PAYS}/versions
+# D58 : les réglages publics du site (LYBERTIA_CREATEUR, LYBERTIA_CONTACT, LYBERTIA_HEBERGEUR, les réseaux…), un par ligne. Facultatif.
+EnvironmentFile=-/etc/lybertia-site.env
+Environment=RELAIS_PAIRS={ADRESSES_DES_PAIRS}
+
+[Install]
+WantedBy=multi-user.target

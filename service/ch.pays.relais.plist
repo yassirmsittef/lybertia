@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Le Relais du Pays sur un Mac à nous, POUR UN ESSAI : un LaunchAgent, lancé à l'ouverture de la session de son
+     utilisateur, relancé s'il s'arrête (HEBERGER.md). Pour le vrai Pays, préférez ch.pays.relais.daemon.plist : un compte
+     « pays » dédié, sans droits d'administrateur, démarré sans ouverture de session (HEBERGER.md, « Le cloisonnement »).
+     Remplacer les valeurs entre accolades, copier dans ~/Library/LaunchAgents/, puis :
+       launchctl load ~/Library/LaunchAgents/ch.pays.relais.plist
+     {DOSSIER_DU_PAYS} : le dossier de la refondation lui-même (celui qui contient relais.db et noeud.json, par exemple
+     ~/pays-reel), jamais un sous-dossier : le Relais refuse de démarrer dans un dossier sans relais.db.
+     {NOM_DU_PAYS} : exactement le nom donné à la refondation (--nom) ; le Relais refuse de démarrer avec un autre.
+     Umask 63 (077 en octal) : tout ce que le Relais écrit n'est lisible que par son compte.
+     Depuis macOS 10.14, un programme sans droits d'administrateur peut ouvrir les ports 80 et 443. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ch.pays.relais</string>
+  <key>ProgramArguments</key>
+  <array><string>{CHEMIN_DE_NODE}</string><string>src/serveur.js</string></array>
+  <key>WorkingDirectory</key><string>{DOSSIER_DU_PROJET}</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>RELAIS_HOTE</key><string>0.0.0.0</string>
+    <key>RELAIS_PORT</key><string>443</string>
+    <key>RELAIS_PORT_HTTP</key><string>80</string>
+    <key>RELAIS_DOMAINE</key><string>{DOMAINE}</string>
+    <key>PAYS_NOM</key><string>{NOM_DU_PAYS}</string>
+    <key>RELAIS_DATA</key><string>{DOSSIER_DU_PAYS}</string>
+    <key>RELAIS_ACME</key><string>{DOSSIER_DU_PAYS}/acme</string>
+    <key>RELAIS_SAUVEGARDES</key><string>{DOSSIER_DU_PAYS}/sauvegardes</string>
+    <key>RELAIS_CERT</key><string>{DOSSIER_DU_PAYS}/certificats/live/{DOMAINE}/fullchain.pem</string>
+    <key>RELAIS_CLE</key><string>{DOSSIER_DU_PAYS}/certificats/live/{DOMAINE}/privkey.pem</string>
+    <key>RELAIS_PAIRS</key><string>{ADRESSES_DES_PAIRS}</string>
+  </dict>
+  <key>Umask</key><integer>63</integer>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardOutPath</key><string>{DOSSIER_DU_PAYS}/relais.log</string>
+  <key>StandardErrorPath</key><string>{DOSSIER_DU_PAYS}/relais.log</string>
+</dict>
+</plist>

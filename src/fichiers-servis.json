@@ -1,0 +1,87 @@
+{
+  "lisezmoi": "Les fichiers que le serveur sert aux navigateurs, déclarés ici et nulle part ailleurs : src/serveur.js les lit ici (src/fichiers-servis.js), et outils/verifier-guichet.mjs les lit ici, dans l'archive d'une version signée, sans rien lancer de l'archive. Un fichier servi de plus s'ajoute ici. « guichet » : ses pages, ses scripts et chaque module qu'ils chargent (dont les formes, que le Monde charge aussi), dont l'empreinte est publiée dans /pays/empreinte avec celle des dictionnaires (« langues » : ceux des langues de l'interface, LANGUES_INTERFACE, lus dans ce dossier par src/dictionnaires.js). « monde » : la page du Monde, son script, l'atelier et leurs modules. « gardes » : les photos, les modèles et les polices, servis avec une empreinte et gardés un jour par le navigateur. « types » : le type de chaque fichier, selon son extension.",
+  "guichet": [
+    ["/pays/entrer", "src/guichet/guichet.html"],
+    ["/pays/guichet.js", "src/guichet/guichet.js"],
+    ["/pays/signature-web.js", "src/guichet/signature-web.js"],
+    ["/pays/signature-pq-web.js", "src/guichet/signature-pq-web.js"],
+    ["/pays/pq-web.js", "src/guichet/pq-web.js"],
+    ["/pays/pq-logiciel.js", "src/guichet/pq-logiciel.js"],
+    ["/pays/cles-web.js", "src/guichet/cles-web.js"],
+    ["/pays/chiffre-web.js", "src/guichet/chiffre-web.js"],
+    ["/pays/saisies.js", "src/guichet/saisies.js"],
+    ["/canonique.js", "src/canonique.js"],
+    ["/socle.js", "src/socle.js"],
+    ["/slh-dsa.js", "src/slh-dsa.js"],
+    ["/pays/vue-ia", "src/guichet/vue-ia.html"],
+    ["/pays/vue-ia.js", "src/guichet/vue-ia.js"],
+    ["/pays/agents.md", "src/agents.md"],
+    ["/pays/agents.en.md", "src/agents.en.md"],
+    ["/pays/langue.js", "src/guichet/langue.js"],
+    ["/pays/boite-web.js", "src/guichet/boite-web.js"],
+    ["/pays/essai-navigateur", "src/guichet/essai-navigateur.html"],
+    ["/pays/essai-navigateur.js", "src/guichet/essai-navigateur.js"],
+    ["/accueil.js", "src/accueil-web.js"],
+    ["/heures.js", "src/heures.js"],
+    ["/pays/formes.js", "src/formes.js"]
+  ],
+  "langues": {
+    "prefixe": "/pays/langues/",
+    "dossier": "src/langues"
+  },
+  "monde": {
+    "page": ["/pays/monde", "src/monde/monde.html"],
+    "script": ["/pays/monde.js", "src/monde/monde.js"],
+    "atelier": ["/pays/atelier", "src/monde/atelier.html"],
+    "modules": [
+      ["/pays/carte.js", "src/monde/carte.js"],
+      ["/pays/chemins.js", "src/monde/chemins.js"],
+      ["/pays/plans-monde.js", "src/monde/plans.js"],
+      ["/pays/humain.js", "src/monde/humain.js"],
+      ["/pays/modeles-corps.js", "src/monde/modeles-corps.js"],
+      ["/pays/atelier.js", "src/monde/atelier.js"],
+      ["/pays/son.js", "src/monde/son.js"],
+      ["/pays/solides.js", "src/monde/solides.js"],
+      ["/pays/rendu.js", "src/monde/rendu.js"],
+      ["/pays/habitants.js", "src/monde/habitants.js"],
+      ["/pays/objets.js", "src/monde/objets.js"],
+      ["/pays/decor.js", "src/monde/decor.js"],
+      ["/pays/arbres.js", "src/monde/arbres.js"],
+      ["/pays/places.js", "src/monde/places.js"],
+      ["/pays/usages.js", "src/monde/usages.js"],
+      ["/pays/interieurs.js", "src/monde/interieurs.js"],
+      ["/pays/vivre.js", "src/monde/vivre.js"],
+      ["/pays/flux.js", "src/monde/flux.js"],
+      ["/pays/relief.js", "src/monde/relief.js"],
+      ["/pays/paysage.js", "src/monde/paysage.js"],
+      ["/pays/ouvrier-relief.js", "src/monde/ouvrier-relief.js"]
+    ]
+  },
+  "gardes": [
+    {
+      "dossier": "src/monde/matieres",
+      "motif": "^[a-z-]{1,40}\\.(webp|bin)$",
+      "prefixe": "/pays/matieres/"
+    },
+    {
+      "dossier": "src/images",
+      "motif": "^[a-z-]{1,40}\\.(webp|jpg)$",
+      "prefixe": "/images/"
+    },
+    {
+      "dossier": "src/polices",
+      "motif": "^[a-z-]{1,40}\\.woff2$",
+      "prefixe": "/polices/"
+    }
+  ],
+  "types": {
+    "html": "text/html; charset=utf-8",
+    "js": "text/javascript; charset=utf-8",
+    "md": "text/markdown; charset=utf-8",
+    "json": "application/json; charset=utf-8",
+    "webp": "image/webp",
+    "jpg": "image/jpeg",
+    "woff2": "font/woff2",
+    "bin": "application/octet-stream"
+  }
+}

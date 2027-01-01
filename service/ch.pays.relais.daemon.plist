@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Le Relais du vrai Pays sur un Mac à nous : un LaunchDaemon, démarré avec la machine, SANS ouverture de session, sous
+     un compte dédié « pays » qui n'est pas administrateur (HEBERGER.md, « Le cloisonnement »). Ce compte ne peut que :
+     lire le code (copié dans /usr/local/lybertia, à root, en lecture seule pour lui), et écrire dans le dossier du Pays
+     (/var/pays, à lui seul, en 700). Les clés du créateur ne sont JAMAIS sur cette machine.
+     Remplacer les valeurs entre accolades, puis :
+       sudo cp ch.pays.relais.daemon.plist /Library/LaunchDaemons/ch.pays.relais.plist
+       sudo chown root:wheel /Library/LaunchDaemons/ch.pays.relais.plist && sudo chmod 644 /Library/LaunchDaemons/ch.pays.relais.plist
+       sudo launchctl bootstrap system /Library/LaunchDaemons/ch.pays.relais.plist
+     {NOM_DU_PAYS} : exactement le nom de la refondation ; /var/pays/pays-reel : le dossier de la refondation lui-même
+     (relais.db et noeud.json à sa racine). Umask 63 (077 en octal) : rien n'est lisible par un autre compte. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ch.pays.relais</string>
+  <key>UserName</key><string>pays</string>
+  <key>GroupName</key><string>pays</string>
+  <key>Umask</key><integer>63</integer>
+  <key>ProgramArguments</key>
+  <array><string>/usr/local/bin/node</string><string>src/serveur.js</string></array>
+  <key>WorkingDirectory</key><string>/usr/local/lybertia</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>/var/pays</string>
+    <key>RELAIS_HOTE</key><string>0.0.0.0</string>
+    <key>RELAIS_PORT</key><string>443</string>
+    <key>RELAIS_PORT_HTTP</key><string>80</string>
+    <key>RELAIS_DOMAINE</key><string>{DOMAINE}</string>
+    <key>PAYS_NOM</key><string>{NOM_DU_PAYS}</string>
+    <key>RELAIS_DATA</key><string>/var/pays/pays-reel</string>
+    <key>RELAIS_ACME</key><string>/var/pays/pays-reel/acme</string>
+    <key>RELAIS_SAUVEGARDES</key><string>/var/pays/pays-reel/sauvegardes</string>
+    <key>RELAIS_CERT</key><string>/var/pays/pays-reel/certificats/live/{DOMAINE}/fullchain.pem</string>
+    <key>RELAIS_CLE</key><string>/var/pays/pays-reel/certificats/live/{DOMAINE}/privkey.pem</string>
+    <key>RELAIS_PAIRS</key><string>{ADRESSES_DES_PAIRS}</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>ProcessType</key><string>Standard</string>
+  <key>SoftResourceLimits</key><dict><key>NumberOfFiles</key><integer>8192</integer></dict>
+  <key>HardResourceLimits</key><dict><key>NumberOfFiles</key><integer>8192</integer></dict>
+  <key>StandardOutPath</key><string>/var/pays/relais.log</string>
+  <key>StandardErrorPath</key><string>/var/pays/relais.log</string>
+</dict>
+</plist>

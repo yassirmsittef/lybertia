@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link rel="icon" href="/images/icone.webp" type="image/webp">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Pays, vu par une IA</title>
+<style>
+  :root { --fond: #050c1a; --carte: #0b1830; --carte2: #0f2040; --encre: #e8f3ff; --doux: #93b4d6; --trait: rgba(120, 190, 255, .22); --accent: #6fd3ff; --vert: #5fe0a0; --rouge: #ff9a9a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 80px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  header.haut { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+  .langues select { font: inherit; font-size: .9rem; color: var(--encre); background: var(--carte2); border: 1px solid var(--trait); border-radius: 10px; padding: 5px 9px; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .doux { color: var(--doux); font-size: .9rem; }
+  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+  pre, code { font: 12.5px/1.5 ui-monospace, "SF Mono", Menlo, monospace; }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; background: #030812; border: 1px solid rgba(120, 190, 255, .14); border-radius: 10px; padding: 10px 12px; max-height: 420px; overflow: auto; }
+  .consignes { white-space: pre-wrap; }
+  .outils { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+  .outil { text-align: start; font: inherit; color: var(--encre); background: var(--carte2); border: 1px solid rgba(120, 190, 255, .14); border-radius: 10px; padding: 9px 11px; cursor: pointer; }
+  .outil:hover, .outil[aria-pressed="true"] { border-color: var(--accent); }
+  .outil code { color: var(--accent); font-weight: 600; }
+  .outil span { display: block; color: var(--doux); font-size: .82rem; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .groupe { margin: 14px 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--doux); }
+  textarea { width: 100%; font: 12.5px/1.5 ui-monospace, Menlo, monospace; color: var(--encre); background: #030812; border: 1px solid var(--trait); border-radius: 10px; padding: 10px; min-height: 110px; }
+  button.envoyer { font: inherit; font-weight: 600; color: #04121f; background: var(--accent); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; margin-top: 8px; }
+  button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .echange { display: grid; gap: 8px; margin-top: 10px; }
+  .fleche { font-size: .8rem; color: var(--doux); }
+  .ok { color: var(--vert); } .ko { color: var(--rouge); }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .deux { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="haut"><h1 id="titre">Le Pays, vu par une IA</h1><span id="langues"></span></header>
+  <p class="doux" id="intro">Cette page se branche sur la porte du Pays (<code>/mcp</code>) exactement comme le ferait Claude, ChatGPT ou n’importe quelle application MCP. Ce qui s’affiche, c’est ce qu’une IA reçoit : ses consignes, ses outils, et les messages bruts échangés. Rien n’est embelli.</p>
+  <div id="page"><p class="doux">Connexion à la porte…</p></div>
+</main>
+<script type="module" src="/pays/vue-ia.js"></script>
+</body>
+</html>

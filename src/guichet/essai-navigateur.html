@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/images/icone.webp" type="image/webp">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Essayer ce navigateur</title>
+<style>
+  @font-face { font-family: Hanken; src: url(/polices/hanken-ext.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020, U+20A0-20C0, U+2113; }
+  @font-face { font-family: Hanken; src: url(/polices/hanken.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+  /* Les couleurs du guichet (src/guichet/guichet.html). */
+  :root { --fond: #f2f5f5; --carte: #fff; --carte2: #f2f5f5; --encre: #0f1a1e; --doux: #55646b; --trait: #d3dcde; --accent: #12606f; --accent-doux: #dcebee; --sur: #fff; --ok: #2c7a52; --alerte: #b4552a; --soleil: #f2b04c; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --fond: #0b1417; --carte: #121e22; --carte2: #0d171a; --encre: #e9f0f1; --doux: #9cadb3; --trait: #26363b; --accent: #82cad8; --accent-doux: #14303a; --sur: #06181d; --ok: #7fd0a2; --alerte: #f0a37c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 16.5px/1.58 Hanken, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  main { max-width: 800px; margin: 0 auto; padding: 30px 18px 90px; }
+  header.haut { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding: 22px max(18px, calc(50vw - 400px)) 26px; color: #fff; background: #0b1519; }
+  header.haut h1 { grid-column: 1 / -1; } header.haut nav { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; } header.haut nav a { color: #fff; text-decoration: none; font-weight: 540; } header.haut nav .marque { font-size: 1.28rem; font-weight: 640; letter-spacing: -.03em; margin-inline-end: 14px; } header.haut nav a:hover { text-decoration: underline; text-underline-offset: 5px; } header.haut select { color: #fff; background: rgb(10 28 34 / .45); border-color: rgb(255 255 255 / .4); } header.haut option { color: #0f1a1e; background: #fff; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; margin: 0; font-weight: 560; letter-spacing: -.04em; }
+  h2 { font-size: 1.3rem; line-height: 1.25; margin: 0 0 10px; font-weight: 580; letter-spacing: -.02em; }
+  a { color: var(--accent); }
+  p { margin: 0 0 10px; }
+  .doux { color: var(--doux); font-size: .9rem; }
+  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; }
+  .carte.attention { border-color: var(--alerte); }
+  .carte.bien { border-color: var(--ok); }
+  ul.liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul.liste > li { background: var(--carte2); border: 1px solid var(--trait); border-radius: 12px; padding: 12px 14px; }
+  ul.liste > li.ko { border-color: var(--alerte); }
+  ul.liste > li p { margin: 4px 0 0; }
+  .etiquette { display: inline-block; font-size: .78rem; padding: 1px 9px; border-radius: 999px; background: var(--accent-doux); color: var(--accent); margin-inline-start: 6px; vertical-align: 1px; }
+  button { font: inherit; font-weight: 600; color: var(--sur); background: var(--accent); border: 0; border-radius: 999px; padding: 11px 20px; cursor: pointer; margin-top: 10px; }
+  button.second { background: transparent; color: var(--encre); border: 1px solid var(--trait); font-weight: 500; }
+  button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid var(--soleil); outline-offset: 2px; }
+  .ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  details > summary { cursor: pointer; font-weight: 600; }
+  /* Un code et ce que dit le navigateur : toujours de gauche à droite, même dans une page arabe. */
+  code, textarea { direction: ltr; unicode-bidi: isolate; text-align: left; }
+  code.cle { display: block; padding: 8px 10px; border-radius: 10px; background: var(--accent-doux); overflow-wrap: anywhere; font-size: .82rem; margin-top: 8px; }
+  textarea { width: 100%; font: .82rem/1.45 ui-monospace, monospace; color: var(--encre); background: var(--carte2); border: 1px solid var(--trait); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+  .langues select { width: auto; font: inherit; padding: 5px 9px; font-size: .9rem; border-radius: 12px; }
+</style>
+</head>
+<body>
+<header class="haut"><nav id="nav"><a class="marque" href="/">Lybertia</a><a href="/pays/entrer">Le guichet</a></nav><span id="langues"></span><h1 id="titre">Essayer ce navigateur</h1></header>
+<main>
+<noscript><div style="position:relative;z-index:99;padding:18px 20px;background:#0b1519;color:#fff"><p>Cet essai a besoin de JavaScript. <a style="color:#9fe8ff" href="/pays">Le portail du Pays se lit sans script</a>.</p><p lang="en">This test needs JavaScript. <a style="color:#9fe8ff" href="/pays?lang=en">The Country’s portal can be read without a script</a>.</p></div></noscript>
+  <section class="carte" id="intro"><p class="doux">Chargement…</p></section>
+  <div id="essais"></div>
+</main>
+<script type="module" src="/pays/essai-navigateur.js"></script>
+</body>
+</html>
